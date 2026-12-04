@@ -1,6 +1,8 @@
+enable = false
+
 return {
   "neovim/nvim-lspconfig", -- Le plugin principal pour configurer le LSP
-  enabled = true,
+  enabled = enable,
   dependencies = {
     "williamboman/mason.nvim",           -- Le gestionnaire/installateur de serveurs LSP
     "williamboman/mason-lspconfig.nvim", -- Fait le lien entre Mason et lspconfig
