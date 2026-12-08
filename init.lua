@@ -5,7 +5,12 @@ vim.opt.shiftwidth = 4
 local uv = vim.uv or vim.loop
 local os_info = uv.os_uname()
 local sysname = string.lower(os_info.sysname)
-if sysname == "windows_nt" then sysname = "windows" end
+if sysname == "windows_nt" then
+    sysname = "windows"
+elseif sysname == "darwin" then
+    -- uv renvoie "Darwin" sur macOS, mais le dossier s'appelle "macos-*"
+    sysname = "macos"
+end
 
 local machine = string.lower(os_info.machine)
 local arch = machine
@@ -15,11 +20,14 @@ elseif arch == "aarch64" then
     arch = "arm64"
 end
 
+-- Séparateur de PATH : ";" sous Windows, ":" ailleurs
+local path_sep = (sysname == "windows") and ";" or ":"
+
 local target_bin_path = vim.fn.stdpath("config") .. "/bin/" .. sysname .. "-" .. arch
 print(target_bin_path)
 
 if vim.fn.isdirectory(target_bin_path) == 1 then
-    vim.env.PATH = target_bin_path .. ":" .. vim.env.PATH
+    vim.env.PATH = target_bin_path .. path_sep .. (vim.env.PATH or "")
 end
 
 -- 1. Téléchargement automatique de lazy.nvim s'il n'est pas installé

@@ -1,5 +1,12 @@
 local ntree_pos = "float"
 
+-- En float, la préview de neo-tree prend la largeur restante
+-- (min(colonnes - largeur_arbre - 4, 120)).
+-- On choisit donc une largeur d'arbre identique pour avoir deux fenêtres égales.
+local function ntree_float_width()
+  return math.max(10, math.min(120, math.floor((vim.o.columns - 4) / 2)))
+end
+
 return {
   {
     "echasnovski/mini.icons",
@@ -35,6 +42,8 @@ return {
     vim.api.nvim_set_hl(0, "NormalFloat", { link = "Normal" })
     vim.api.nvim_set_hl(0, "FloatBorder", { link = "Normal" })
 
+    local auto_preview_pending = false
+
     require("neo-tree").setup({
       close_if_last_window = true,
       default_component_configs = {
@@ -66,18 +75,56 @@ return {
 
 	window = {
         position = ntree_pos, -- right, left, 
-        width = (ntree_pos == "float") and 100 or 40,
+        width = function()
+          return (ntree_pos == "float") and ntree_float_width() or 40
+        end,
         popup = {
           border = "rounded",
           -- C'est cette ligne qui centre la fenêtre :
           position = "50%",
-          -- Tu peux aussi ajuster la taille si tu la trouves trop petite/grande :
-          -- 40 si mis a gauche, 100 en float
-          size = { width = (ntree_pos == "float") and 100 or 40, height = "80%" },
+          -- Arbre et préview ont la même largeur (plafonnée à 120 colonnes).
+          size = function()
+            return {
+              width = ntree_float_width(),
+              height = "80%",
+            }
+          end,
         },
         mappings = {
           -- Tes raccourcis...
         }
+      },
+      event_handlers = {
+        {
+          -- Marque l'ouverture d'une neo-tree flottante : la préview sera
+          -- ouverte dès que l'arbre aura fini de s'afficher (after_render).
+          event = "neo_tree_window_after_open",
+          handler = function(args)
+            if args.position == "float" then
+              auto_preview_pending = true
+            end
+          end,
+        },
+        {
+          event = "after_render",
+          handler = function(state)
+            if not auto_preview_pending or state.current_position ~= "float" then
+              return
+            end
+            auto_preview_pending = false
+            -- On ne réactive pas si la préview est déjà ouverte
+            -- (sinon un simple focus sur neo-tree la refermerait).
+            if require("neo-tree.sources.common.preview").is_active() then
+              return
+            end
+            -- `toggle_preview` lit sa config dans `state.config`
+            -- (normalement fourni par le mapping `P`).
+            local prev_config = state.config
+            state.config = { use_float = true, use_snacks_image = true, use_image_nvim = true }
+            require("neo-tree.sources.common.commands").toggle_preview(state)
+            state.config = prev_config
+          end,
+        },
       },
       filesystem = {
         use_libuv_file_watcher = true,
