@@ -37,6 +37,7 @@ return {
         cat_teal = "#94e2d5",
         cat_sapphire = "#74c7ec",
         cat_crust = "#11111b",
+        cat_blue = "#89b4fa",
       }
 
       local icons = {
@@ -60,7 +61,7 @@ return {
       -- 2. On crée le thème personnalisé
       local my_custom_theme = {
         normal = {
-          a = { fg = colors.bg, bg = colors.cat_pink, gui = "NONE" }, -- Mode Normal
+          a = { fg = colors.bg, bg = colors.cat_blue, gui = "NONE" }, -- Mode Normal
           b = { fg = colors.cat_text, bg = colors.cat_crust },
           c = { fg = colors.cat_text, bg = colors.cat_crust },               -- LE MILIEU (Normal)
         },
