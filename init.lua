@@ -2,6 +2,9 @@ vim.opt.expandtab = true
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 
+-- Équivalent de `set noswapfile` dans Vim
+vim.opt.swapfile = false
+
 local uv = vim.uv or vim.loop
 local os_info = uv.os_uname()
 local sysname = string.lower(os_info.sysname)
