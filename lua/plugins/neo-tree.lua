@@ -86,7 +86,7 @@ return {
           size = function()
             return {
               width = ntree_float_width(),
-              height = "80%",
+              height = "90%",
             }
           end,
         },
@@ -100,9 +100,9 @@ return {
           -- ouverte dès que l'arbre aura fini de s'afficher (after_render).
           event = "neo_tree_window_after_open",
           handler = function(args)
-            if args.position == "float" then
-              auto_preview_pending = true
-            end
+            -- if args.position == "float" then
+            --   auto_preview_pending = true
+            -- end
           end,
         },
         {
