@@ -1,4 +1,4 @@
-return { -- <--- Ajoute le "return" ici
+return {
     'nvim-telescope/telescope.nvim',
     cmd = "Telescope",
     version = '*',
@@ -10,4 +10,8 @@ return { -- <--- Ajoute le "return" ici
         { '<leader>f', '<cmd>Telescope find_files<cr>', desc = 'Chercher des fichiers' },
         { '<leader>g', '<cmd>Telescope live_grep<cr>', desc = 'Chercher du texte (grep)' },
     },
+    config = function()
+        require('telescope').setup({})
+        require('telescope').load_extension('fzf')
+    end,
 }
