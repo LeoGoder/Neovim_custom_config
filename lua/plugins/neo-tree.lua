@@ -1,8 +1,5 @@
-local ntree_pos = "float"
+local ntree_pos = "right" -- float or left/right
 
--- En float, la préview de neo-tree prend la largeur restante
--- (min(colonnes - largeur_arbre - 4, 120)).
--- On choisit donc une largeur d'arbre identique pour avoir deux fenêtres égales.
 local function ntree_float_width()
   return math.max(10, math.min(120, math.floor((vim.o.columns - 4) / 2)))
 end
@@ -74,7 +71,7 @@ return {
     },
 
 	window = {
-        position = ntree_pos, -- right, left, 
+        position = ntree_pos,
         width = function()
           return (ntree_pos == "float") and ntree_float_width() or 40
         end,
