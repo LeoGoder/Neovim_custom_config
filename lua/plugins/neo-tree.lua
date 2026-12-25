@@ -1,4 +1,4 @@
-local ntree_pos = "right" -- float or left/right
+local ntree_pos = "float" -- float or left/right
 
 local function ntree_float_width()
   return math.max(10, math.min(120, math.floor((vim.o.columns - 4) / 2)))

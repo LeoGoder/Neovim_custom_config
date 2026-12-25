@@ -2,8 +2,11 @@ vim.opt.expandtab = true
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 
--- Équivalent de `set noswapfile` dans Vim
 vim.opt.swapfile = false
+
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.incsearch = true
 
 local uv = vim.uv or vim.loop
 local os_info = uv.os_uname()
